@@ -1,0 +1,20 @@
+digraph UML {
+ graph [layout=nop2,bgcolor="#ffffff",fontname="Arial",fontsize=20,fontcolor="#142d42",labelloc=t,pad=.23,nodesep=.42,ranksep=.84,splines=polyline,label="Course registration  ·  MySQL schema",margin=0];
+ node [shape=box,style="filled",fontname="Arial",fontsize=15,color="#35576b",fontcolor="#132d40",fillcolor="#edf5f7",margin=".14,.10"];
+ edge [fontname="Arial",fontsize=13,color="#31546a",fontcolor="#183b51",arrowsize=.8,penwidth=1.4];
+node [shape=plain,style=""];
+st [pos="134,330!",label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#416477" BGCOLOR="#ffffff"><TR><TD BGCOLOR="#d8e9ee"><B>students</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">PK  student_id : INT<BR ALIGN="LEFT"/>name : VARCHAR(100) NOT NULL<BR ALIGN="LEFT"/>UK  email : VARCHAR(100) NOT NULL<BR ALIGN="LEFT"/>major : VARCHAR(100) NULL</TD></TR></TABLE>>];
+co [pos="448,330!",label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#416477" BGCOLOR="#ffffff"><TR><TD BGCOLOR="#d8e9ee"><B>courses</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">PK  course_id : INT<BR ALIGN="LEFT"/>title : VARCHAR(150) NOT NULL<BR ALIGN="LEFT"/>instructor : VARCHAR(100) NULL<BR ALIGN="LEFT"/>capacity, credits : INT NOT NULL</TD></TR></TABLE>>];
+en [pos="291,79!",label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#416477" BGCOLOR="#ffffff"><TR><TD PORT="pL" BORDER="0" BGCOLOR="#d8e9ee"> </TD><TD BORDER="0" BGCOLOR="#d8e9ee"><B>enrollments</B></TD><TD PORT="pR" BORDER="0" BGCOLOR="#d8e9ee"> </TD></TR><TR><TD COLSPAN="3" ALIGN="LEFT" BALIGN="LEFT">PK  enrollment_id : INT<BR ALIGN="LEFT"/>FK  student_id : INT NOT NULL<BR ALIGN="LEFT"/>FK  course_id : INT NOT NULL<BR ALIGN="LEFT"/>enroll_date : DATETIME<BR ALIGN="LEFT"/>default CURRENT_TIMESTAMP</TD></TR></TABLE>>];
+
+node [shape=point,width=0,height=0,fixedsize=true,label="",color=transparent];
+sj [pos="134,192!"];sk [pos="200,192!"];cj [pos="448,192!"];ck [pos="382,192!"];
+edge [dir=none,penwidth=1.5];
+st:s->sj [dir=none];sj->sk [dir=none];sk->en:pL:n [dir=none];
+co:s->cj [dir=none];cj->ck [dir=none];ck->en:pR:n [dir=none];
+node [shape=plain,fixedsize=false,color="#416477",fontname="Arial",fontcolor="#17394c",fontsize=15];
+s1 [pos="110,250!",label="1"];c1 [pos="475,250!",label="1"];
+sn [pos="175,160!",label="0..*"];cn [pos="407,160!",label="0..*"];
+sf [pos="174,207!",label="student_id"];cf [pos="408,207!",label="course_id"];
+n [pos="291,-47!",shape=note,style=filled,fillcolor="#f8f5e9",fontsize=14,label="Each enrollment references exactly one student and one course.\nEach parent may have zero or more enrollments. Both FKs use ON DELETE CASCADE.\nAll three PKs are AUTO_INCREMENT; (student_id, course_id) is UNIQUE."];
+}

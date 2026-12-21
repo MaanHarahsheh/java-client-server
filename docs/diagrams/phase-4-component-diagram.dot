@@ -1,0 +1,8 @@
+digraph UML {
+graph [bgcolor="#fbfcfe",pad=.25,nodesep=.35,ranksep=.56,margin=0,rankdir=LR,fontname="Arial",fontsize=15,labelloc=t, label="Phase 4 · course registration"];
+node [fontname="Arial",fontsize=12,color="#31526b",fontcolor="#122e44",style=filled,fillcolor="#edf4f8",margin=".17,.10"];
+edge [fontname="Arial",fontsize=10,color="#416079",fontcolor="#243d51",arrowsize=.75];
+
+node [shape=component];client [label="Client\nDBclient · Java console"];server [label="Server\nDBserver and ClientHandler"];database [label="Database\nMySQL · registration_db"];edge [style=dashed,arrowhead=vee];client->server [label="HTTP over TCP\nrequest / response"];server->database [label="JDBC via Connector/J\nSQL / results"];
+
+}

@@ -1,0 +1,19 @@
+# B1 — NetBeans compiler output and Phase 4 compiled classes
+**/build/classes/
+/phase-04-database-integration/Source code/bin/
+
+# B2 — Per-user NetBeans configuration
+**/nbproject/private/
+
+# B3 — Historical copies retained for local review
+/original-restored/
+
+# Command-line builds and NetBeans distributables
+/build/
+**/dist/
+
+# Academic reports and local database settings
+*.pdf
+.env
+.env.*
+!.env.example

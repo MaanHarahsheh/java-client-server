@@ -1,0 +1,1 @@
+The server needs MySQL Connector/J on its runtime classpath. The root README.md explains the database setup and connection variables.
